@@ -7,8 +7,8 @@ action, controls how that action runs, and keeps evidence that can be
 verified independently. Where every action must earn its authority.
 
 Repository: https://github.com/MrMxBlack/circuitguard
-Website: the static site in `docs/`, published with GitHub Pages from this
-repository once Pages is enabled.
+Website: https://mrmxblack.github.io/circuitguard/ (the static site in
+`docs/`, published with GitHub Pages from this repository).
 
 ## Read this first
 
