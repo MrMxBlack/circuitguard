@@ -1,0 +1,19 @@
+CREATE TABLE incidents (
+  id TEXT PRIMARY KEY,
+  code TEXT NOT NULL,
+  trigger TEXT NOT NULL,
+  status TEXT NOT NULL,
+  detection_evidence TEXT NOT NULL,
+  state_transitions_json TEXT NOT NULL,
+  timeline_json TEXT NOT NULL,
+  recovery_path TEXT NOT NULL,
+  verification_json TEXT NOT NULL,
+  close_verdict TEXT NOT NULL,
+  backup_id TEXT NOT NULL,
+  checkpoint_ref TEXT NOT NULL,
+  tampered_seq INTEGER NOT NULL,
+  blocked_authorization_id TEXT NOT NULL,
+  opened_at INTEGER NOT NULL,
+  updated_at INTEGER NOT NULL,
+  closed_at INTEGER NOT NULL
+);

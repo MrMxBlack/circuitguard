@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="CIRCUITGUARD public prototype demo. Deterministic authorization, controlled execution and independently verifiable evidence for AI agent actions. Release state NOT READY, not source verified, not independently audited.">
+<title>CIRCUITGUARD · Trust Nothing. Verify Everything.</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2306121d'/%3E%3Ccircle cx='16' cy='9' r='3' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='9' cy='23' r='3' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Ccircle cx='23' cy='23' r='3' fill='none' stroke='%2322d3ee' stroke-width='2'/%3E%3Cpath d='M16 12v4m0 0-5 4m5-4 5 4' stroke='%2322d3ee' stroke-width='2' fill='none'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="wordmark" href="#top" aria-label="CIRCUITGUARD home">
+    <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="none" stroke="#22d3ee" stroke-width="1.6"/><circle cx="16" cy="9" r="3" fill="none" stroke="#22d3ee" stroke-width="1.8"/><circle cx="9" cy="23" r="3" fill="none" stroke="#22d3ee" stroke-width="1.8"/><circle cx="23" cy="23" r="3" fill="none" stroke="#22d3ee" stroke-width="1.8"/><path d="M16 12v4m0 0-5 4m5-4 5 4" stroke="#22d3ee" stroke-width="1.8" fill="none"/></svg>
+    <span>CIRCUITGUARD</span>
+  </a>
+  <nav aria-label="Site">
+    <a href="#demo">Demo</a>
+    <a href="#registry">Registry</a>
+    <a href="#acceptance">Acceptance</a>
+    <a href="#status">Status</a>
+  </nav>
+  <span class="pill pill-amber">NOT READY</span>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="kicker">Public prototype demo · seeded test records · shared demo boundary</p>
+      <h1>Trust Nothing.<br><span>Verify Everything.</span></h1>
+      <p class="lede">CIRCUITGUARD checks whether an AI agent is allowed to take a consequential action, controls how that action runs, and keeps evidence that can be verified independently.</p>
+      <p class="hero-note">Where every action must earn its authority. This site is the public face of a working prototype. It is <strong>not production ready</strong>, not source verified and not independently audited, and it says so everywhere it matters.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#demo">Run a guided scenario</a>
+        <a class="btn btn-ghost" href="https://github.com/MrMxBlack/circuitguard" target="_blank" rel="noopener">Read the source on GitHub</a>
+      </div>
+      <dl class="hero-numbers" aria-label="Exact current numbers">
+        <div><dt>Acceptance, fresh</dt><dd>24 PASS · 0 FAIL · 11 NOT VERIFIED</dd></div>
+        <div><dt>Shortcomings register</dt><dd>240 total · 232 fixed · 2 open</dd></div>
+        <div><dt>Build</dt><dd>round202 · blueprint v1.0</dd></div>
+        <div><dt>Server actions</dt><dd>83 inventoried by class</dd></div>
+      </dl>
+    </div>
+    <figure class="hero-shot">
+      <img src="assets/space-phone.png" alt="The CIRCUITGUARD prototype on a phone: Trust Nothing, Verify Everything, with the NOT READY status and the three planes" width="390" height="844">
+      <figcaption>The working prototype, captured at phone width. No mockup.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Three planes -->
+  <section class="planes" aria-labelledby="planes-h">
+    <div class="section-head">
+      <h2 id="planes-h">Three planes. Nobody exceeds their own boundary.</h2>
+      <p>Authority, enforcement and proof sit apart on purpose. One administrator cannot change policy, alter evidence and declare the altered evidence valid.</p>
+    </div>
+    <div class="plane-row">
+      <span class="plane-letter">A</span>
+      <div>
+        <h3>Control Plane <span>identity · delegation · policy</span></h3>
+        <p>The policy compiler cannot grant permission. Identity cannot create permission. A child agent can never hold more authority than its parent, and untrusted context creates no authority at all. High risk actions hold for a human decision bound to that exact action. Approval can never be reused.</p>
+        <p class="plane-codes">C01 Policy Compiler · C02 Circuit Identity · C04 Stateful Policy · C06 Human Approval · C10 Policy Lifecycle</p>
+      </div>
+    </div>
+    <div class="plane-row">
+      <span class="plane-letter">B</span>
+      <div>
+        <h3>Execution Plane <span>the gateway is the only path</span></h3>
+        <p>Every protected action passes the interception gateway. An authorization is bound to one action and one resource version, expires in five minutes and works exactly once. If the resource changes before execution, revalidation blocks it. Direct execution with no authorization is blocked, and the attempt itself is written to evidence.</p>
+        <p class="plane-codes">C03 Deterministic Execution · C05 Agent Interception Gateway · C07 Execution Enforcement</p>
+      </div>
+    </div>
+    <div class="plane-row">
+      <span class="plane-letter">C</span>
+      <div>
+        <h3>Assurance Plane <span>evidence, then independent proof</span></h3>
+        <p>Every consequential execution leaves a hash-chained evidence record. The verifier recomputes the chain on its own, separate from execution, and it cannot authorize anything. Incomplete evidence is never called verified. A verifier outage leaves the answer pending, never a quiet pass.</p>
+        <p class="plane-codes">C08 Evidence / Receipt · C09 Replay / Verification</p>
+      </div>
+    </div>
+    <p class="decisions" aria-label="Decision model">
+      <span><b class="d-allow">ALLOW</b> all conditions pass</span>
+      <span><b class="d-deny">DENY</b> policy violation, blocked</span>
+      <span><b class="d-approval">REQUIRE_APPROVAL</b> a human decides</span>
+      <span><b class="d-ind">INDETERMINATE</b> not enough certainty, blocked</span>
+    </p>
+  </section>
+
+  <!-- Demo -->
+  <section class="demo" id="demo" aria-labelledby="demo-h">
+    <div class="section-head light">
+      <h2 id="demo-h">Try it here, in your browser</h2>
+      <p>Ten guided scenarios, the same ten the product runs. Pick one and watch the decision happen step by step. Each run writes an evidence record into a local hash chain you can verify, tamper with, and verify again.</p>
+      <p class="local-note">Honest boundary: this page is a static site. The demo runs in your local browser only, so nothing here enforces anything on a server. In the product, the same decisions run as server actions with a verified visitor boundary: read views, verification and guided scenarios open, destructive admin actions owner only.</p>
+    </div>
+    <div class="demo-grid">
+      <div>
+        <div class="scenario-list" id="scenario-list" role="group" aria-label="Guided scenarios"></div>
+      </div>
+      <div class="demo-stage">
+        <div class="stage-head">
+          <h3 id="stage-title">Pick a scenario</h3>
+          <span class="pill" id="stage-decision">waiting</span>
+        </div>
+        <p id="stage-expect" class="stage-expect">The ALLOW path is a good first run. Then try replay, bypass and TOCTOU: those are the attempts that must fail.</p>
+        <ol class="stage-steps" id="stage-steps" aria-live="polite"></ol>
+        <div class="stage-actions" id="stage-actions"></div>
+        <div class="evidence-box">
+          <div class="evidence-head">
+            <h4>Evidence chain, this browser</h4>
+            <span id="evidence-count">0 records</span>
+          </div>
+          <ul class="evidence-list" id="evidence-list"></ul>
+          <div class="evidence-actions">
+            <button class="btn btn-primary" id="verify-btn" type="button">Verify evidence independently</button>
+            <button class="btn btn-ghost" id="tamper-btn" type="button">Tamper with a record</button>
+            <button class="btn btn-ghost" id="restore-btn" type="button" hidden>Restore the record</button>
+          </div>
+          <p class="verify-result" id="verify-result" role="status"></p>
+          <p class="evidence-note">Verification recomputes every hash and every link. It holds no key and no signing formula, and it cannot authorize execution. Proof VERIFIED means the record is intact, not that the action was allowed.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Registry -->
+  <section class="registry" id="registry" aria-labelledby="registry-h">
+    <div class="section-head">
+      <h2 id="registry-h">The registry, complete and searchable</h2>
+      <p>Core 10, assurance layers SAL-01 to SAL-10, threat groups TG-01 to TG-10, proposed invariants, the roadmap, and all 240 shortcomings with their honest status. Counted against the product: nothing trimmed for the website. Candidate Registry 1 to 153 stays pending reconciliation; known statuses only, contents are not invented.</p>
+    </div>
+    <label class="search-label" for="registry-search">Search the registry</label>
+    <input id="registry-search" type="search" placeholder="Try: TOCTOU, SAL-06, S-240, gateway, open" autocomplete="off">
+    <p class="registry-counts" id="registry-counts" role="status"></p>
+    <div id="registry-results"></div>
+  </section>
+
+  <!-- Acceptance -->
+  <section class="acceptance" id="acceptance" aria-labelledby="acceptance-h">
+    <div class="section-head">
+      <h2 id="acceptance-h">Acceptance AT-01 to AT-35, fresh states</h2>
+      <p>24 PASS, 0 FAIL, 11 NOT VERIFIED on the seeded state. NOT VERIFIED is an honest result, not a soft pass: those eleven need production key custody, a production backup system, exercised scenario records, release regression and independent review.</p>
+    </div>
+    <div class="filter-row" role="group" aria-label="Filter acceptance tests">
+      <button type="button" data-filter="ALL" aria-pressed="true">All 35</button>
+      <button type="button" data-filter="PASS" aria-pressed="false">24 PASS</button>
+      <button type="button" data-filter="NOT_VERIFIED" aria-pressed="false">11 NOT VERIFIED</button>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>ID</th><th>Test</th><th>Threat</th><th>Control</th><th>Fresh state</th></tr></thead>
+        <tbody id="acceptance-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Screenshots -->
+  <section class="shots" aria-labelledby="shots-h">
+    <div class="section-head">
+      <h2 id="shots-h">The product itself</h2>
+      <p>Real captures of the working prototype, phone and desktop, taken from the product itself.</p>
+    </div>
+    <figure class="shot-wide">
+      <img src="assets/space-desktop.png" alt="CIRCUITGUARD prototype at desktop width showing the execution plane and guided scenarios" width="1440" height="900" loading="lazy">
+      <figcaption>Desktop width. Execution plane, seeded internal test records, shared demo boundary stated up front.</figcaption>
+    </figure>
+  </section>
+
+  <!-- Status -->
+  <section class="status" id="status" aria-labelledby="status-h">
+    <div class="section-head">
+      <h2 id="status-h">Why NOT READY, plainly</h2>
+      <p>Phase 0 is where this project is blocked: source reconciliation. The original definitions have to be verified against source before anything here can be called final.</p>
+    </div>
+    <div class="status-grid">
+      <ul class="missing">
+        <li>Original Core 10 definitions and contracts: exact source verification pending</li>
+        <li>Candidate Registry 1 to 153: full reconciliation pending</li>
+        <li>INV-01 to INV-12: exact wording recovery pending</li>
+        <li>Six Upgrades: original specifications pending</li>
+        <li>Production cryptographic profile with KMS/HSM key custody</li>
+        <li>Privacy, retention and jurisdictional review</li>
+        <li>Trademark, domain and legal review</li>
+        <li>Independent security review and AT-35 release review: NOT VERIFIED</li>
+        <li>Owner phone check pack: 0 of 24 marked, NOT DONE</li>
+        <li>Phase 0 source reconciliation: 0 of 12 recorded</li>
+      </ul>
+      <ol class="roadmap" id="roadmap"></ol>
+    </div>
+    <p class="status-close">No wallet, seed phrase, private key or token purchase. Token ownership is never security authority. BEM dependency is none. TapeOut integration is optional and removable. No license file is included in the repository. Security claims here are evidence backed or they are not made. If a claim in this repo is not supported by the code and the records, that is a defect worth reporting.</p>
+    <a class="btn btn-primary" href="https://github.com/MrMxBlack/circuitguard" target="_blank" rel="noopener">github.com/MrMxBlack/circuitguard</a>
+  </section>
+</main>
+
+<footer>
+  <p class="foot-mark">CIRCUITGUARD</p>
+  <p>Authority must be earned. Every protected action must be enforced. Every consequential execution must produce verifiable evidence. Security failure must never silently become authorization. Independent verification remains separate from execution.</p>
+  <p class="foot-status">Public prototype demo with seeded test records and a shared demo boundary. Master Blueprint consolidated, proposed design baseline, not yet source-verified, implemented for production, or independently audited. Phase 0 source reconciliation is pending. Release state NOT READY.</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

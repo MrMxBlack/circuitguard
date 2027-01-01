@@ -1,0 +1,1 @@
+{"description":"CIRCUITGUARD public prototype demo. Release state NOT READY, not source verified, not independently audited.","name":"circuitguard","private":true,"scripts":{"site":"python3 -m http.server 8000 --directory docs"},"type":"module","version":"1.0.0-round202"}

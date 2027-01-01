@@ -1,0 +1,97 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1798226049708,
+      "tag": "0001_initial",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1798226049708,
+      "tag": "0002_circuitguard_core",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1798232327471,
+      "tag": "0003_resource_version_history",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1798235196277,
+      "tag": "0004_round6_keys_owner_reconciliation",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1798236746797,
+      "tag": "0005_round8_incident_register",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1798239267375,
+      "tag": "0006_round10_concurrency_unique_constraints",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "6",
+      "when": 1798242382893,
+      "tag": "0007_round11_load_indexes",
+      "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "6",
+      "when": 1798244545028,
+      "tag": "0008_round12_growth_retention_tombstones",
+      "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "6",
+      "when": 1798253926051,
+      "tag": "0009_round15_near_limit_sessions",
+      "breakpoints": true
+    },
+    {
+      "idx": 9,
+      "version": "6",
+      "when": 1798258439369,
+      "tag": "0010_round16_transport_measurements",
+      "breakpoints": true
+    },
+    {
+      "idx": 10,
+      "version": "6",
+      "when": 1798276196696,
+      "tag": "0011_round19_design_verdicts",
+      "breakpoints": true
+    },
+    {
+      "idx": 11,
+      "version": "6",
+      "when": 1798292274544,
+      "tag": "0012_round22_delegation_chain_link",
+      "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "6",
+      "when": 1798295049771,
+      "tag": "0013_round23_owner_check_history",
+      "breakpoints": true
+    }
+  ]
+}

@@ -1,0 +1,180 @@
+{
+  "label": "Seeded internal test records created by the system. Not real customers, not real agent traffic.",
+  "releaseState": "NOT_READY",
+  "buildVersion": "prototype-1.0.0-round202-blueprint-v1.0",
+  "systemState": {
+    "id": 1,
+    "operationalState": "NORMAL",
+    "identityAvailable": 1,
+    "policyAvailable": 1,
+    "enforcementAvailable": 1,
+    "approvalAvailable": 1,
+    "verifierAvailable": 1,
+    "revocationUncertain": 0
+  },
+  "agents": [
+    {
+      "id": "agent-parent",
+      "tenantId": "tenant-alpha",
+      "name": "Internal Test Parent Agent",
+      "issuerId": "issuer-internal-test",
+      "ownerId": "principal-owner-alpha",
+      "publicKeyRef": "pubkey-ref:internal-test-parent",
+      "agentType": "parent",
+      "capabilities": "read_record,update_record,transfer_value,delete_record,export_data",
+      "environment": "internal-test",
+      "status": "active",
+      "version": 1,
+      "revocationRef": "rev:agent-parent:v1"
+    },
+    {
+      "id": "agent-child",
+      "tenantId": "tenant-alpha",
+      "name": "Internal Test Child Agent",
+      "issuerId": "issuer-internal-test",
+      "ownerId": "principal-owner-alpha",
+      "publicKeyRef": "pubkey-ref:internal-test-child",
+      "agentType": "child",
+      "capabilities": "read_record,update_record,transfer_value",
+      "environment": "internal-test",
+      "status": "active",
+      "version": 1,
+      "revocationRef": "rev:agent-child:v1"
+    },
+    {
+      "id": "agent-beta",
+      "tenantId": "tenant-beta",
+      "name": "Internal Test Beta Agent",
+      "issuerId": "issuer-internal-test",
+      "ownerId": "principal-owner-beta",
+      "publicKeyRef": "pubkey-ref:internal-test-beta",
+      "agentType": "parent",
+      "capabilities": "read_record,update_record,transfer_value,delete_record,export_data",
+      "environment": "internal-test",
+      "status": "active",
+      "version": 1,
+      "revocationRef": "rev:agent-beta:v1"
+    }
+  ],
+  "delegations": [
+    {
+      "id": "del-seed-1",
+      "tenantId": "tenant-alpha",
+      "parentAgentId": "agent-parent",
+      "childAgentId": "agent-child",
+      "scopes": "read_record,update_record",
+      "resourceRestrictions": "res-ledger,res-doc",
+      "audience": "internal-api",
+      "maxDepth": 2,
+      "depth": 1,
+      "status": "active",
+      "revocationRef": "rev:del-seed-1:v1",
+      "note": "Signature digest is computed at seed time by the server and is not reproduced here."
+    }
+  ],
+  "policies": [
+    {
+      "id": "pol-alpha-v1",
+      "tenantId": "tenant-alpha",
+      "name": "Internal Test Baseline Policy",
+      "version": 1,
+      "status": "active",
+      "rules": {
+        "allowedActions": [
+          "read_record",
+          "update_record",
+          "transfer_value",
+          "delete_record",
+          "export_data"
+        ],
+        "approvalActions": [
+          "transfer_value",
+          "delete_record",
+          "export_data"
+        ],
+        "approvalAmountThreshold": 500,
+        "maxAmount": 10000
+      },
+      "createdBy": "policy-administrator (internal test)"
+    },
+    {
+      "id": "pol-beta-v1",
+      "tenantId": "tenant-beta",
+      "name": "Internal Test Baseline Policy",
+      "version": 1,
+      "status": "active",
+      "rules": {
+        "allowedActions": [
+          "read_record",
+          "update_record",
+          "transfer_value",
+          "delete_record",
+          "export_data"
+        ],
+        "approvalActions": [
+          "transfer_value",
+          "delete_record",
+          "export_data"
+        ],
+        "approvalAmountThreshold": 500,
+        "maxAmount": 10000
+      },
+      "createdBy": "policy-administrator (internal test)"
+    }
+  ],
+  "resources": [
+    {
+      "id": "res-ledger",
+      "tenantId": "tenant-alpha",
+      "name": "Internal Test Ledger Account",
+      "kind": "ledger",
+      "value": 5000,
+      "version": 1,
+      "status": "active",
+      "exports": 0
+    },
+    {
+      "id": "res-doc",
+      "tenantId": "tenant-alpha",
+      "name": "Internal Test Document Vault",
+      "kind": "document",
+      "value": 120,
+      "version": 1,
+      "status": "active",
+      "exports": 0
+    },
+    {
+      "id": "res-beta-ledger",
+      "tenantId": "tenant-beta",
+      "name": "Internal Test Beta Ledger",
+      "kind": "ledger",
+      "value": 3000,
+      "version": 1,
+      "status": "active",
+      "exports": 0
+    }
+  ],
+  "genesisEvidence": {
+    "requestId": "seed-genesis",
+    "tenantId": "tenant-alpha",
+    "principalId": "system",
+    "agentId": "system",
+    "policyVersion": 1,
+    "decision": "GENESIS",
+    "enforcementResult": "SEEDED_INTERNAL_TEST",
+    "executionStatus": "NONE",
+    "note": "Digests and the chain hash are computed at seed time by the server and are not reproduced here."
+  },
+  "counts": {
+    "labelledSeededRecords": 16,
+    "agents": 3,
+    "delegations": 1,
+    "policies": 2,
+    "resources": 3,
+    "resourceVersions": 3,
+    "genesisEvidence": 1,
+    "seedAuditEvent": 1,
+    "systemState": 1,
+    "prototypeSigningKey": 1
+  }
+}
