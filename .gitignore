@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.space-build/
+app.db
+app.db-shm
+app.db-wal
+*.tsbuildinfo
+.bun-cache/
+audits/
+.env
+.env.*
